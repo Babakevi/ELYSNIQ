@@ -1,0 +1,6 @@
+{
+  "name": "ELYSNIQ",
+  "description": "Eat Smarter, Order Faster. A smart institutional dining and ordering system featuring vendor management, kitchen queuing, cashier portals, and custom menus.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

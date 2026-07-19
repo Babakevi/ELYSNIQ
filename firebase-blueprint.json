@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "App user profile information for ELYSNIQ including role, contact, and preferences.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "The unique user ID matching Firebase Auth UID." },
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "institution_admin",
+            "vendor",
+            "customer",
+            "kitchen",
+            "cashier",
+            "support"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "pending_verification", "suspended", "disabled", "locked", "deleted"]
+        },
+        "institution": { "type": "string" },
+        "department": { "type": "string" },
+        "office": { "type": "string" },
+        "avatarInitials": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string" },
+        "emailVerified": { "type": "boolean" },
+        "phoneVerified": { "type": "boolean" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "language": { "type": "string" },
+        "timezone": { "type": "string" },
+        "trustedDevices": { "type": "integer" }
+      },
+      "required": ["id", "firstName", "lastName", "email", "role", "status"]
+    },
+    "cafeterias": {
+      "title": "Cafeteria",
+      "description": "Cafeteria registry and branding configurations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "institution": { "type": "string" },
+        "rating": { "type": "number" },
+        "eta": { "type": "string" },
+        "categories": { "type": "array" },
+        "cover": { "type": "string" }
+      },
+      "required": ["id", "name", "institution"]
+    },
+    "meals": {
+      "title": "Meal Item",
+      "description": "Menu meal item registered by vendors.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "cafeteriaId": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "rating": { "type": "number" },
+        "description": { "type": "string" },
+        "tags": { "type": "array" },
+        "emoji": { "type": "string" }
+      },
+      "required": ["id", "name", "cafeteriaId", "price"]
+    },
+    "orders": {
+      "title": "Order",
+      "description": "A food order submitted by a customer to a cafeteria.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "cafeteriaId": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "preparing", "ready", "completed", "cancelled"]
+        },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "paid", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "eta": { "type": "string" },
+        "orderNum": { "type": "string" }
+      },
+      "required": [
+        "id",
+        "userId",
+        "cafeteriaId",
+        "items",
+        "total",
+        "status",
+        "paymentStatus",
+        "createdAt"
+      ]
+    },
+    "auditLogs": {
+      "title": "Audit Log",
+      "description": "Security and administrative audit trail records.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "action": { "type": "string" },
+        "target": { "type": "string" },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical"] },
+        "ip": { "type": "string" },
+        "device": { "type": "string" }
+      },
+      "required": ["id", "timestamp", "userId", "action", "severity"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "users",
+      "description": "User profile document indexed by user's auth UID."
+    },
+    "/cafeterias/{cafeteriaId}": {
+      "schema": "cafeterias",
+      "description": "Registered cafeterias."
+    },
+    "/cafeterias/{cafeteriaId}/meals/{mealId}": {
+      "schema": "meals",
+      "description": "Menu meal items nested under their parent cafeteria."
+    },
+    "/orders/{orderId}": {
+      "schema": "orders",
+      "description": "Orders submitted by customers."
+    },
+    "/auditLogs/{logId}": {
+      "schema": "auditLogs",
+      "description": "Global security audit trails."
+    }
+  }
+}
